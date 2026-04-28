@@ -170,13 +170,6 @@ function Home() {
                   </div>
                 )}
 
-                <p style={{
-                  color: "rgba(255,255,255,0.65)",
-                  fontSize: "13px",
-                  margin: 0
-                }}>
-                  {catAnimals.length} animals available
-                </p>
               </div>
             );
           })}

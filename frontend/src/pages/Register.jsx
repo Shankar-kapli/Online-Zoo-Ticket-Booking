@@ -14,7 +14,13 @@ function Register() {
     }
 
     setLoading(true);
-    axios.post("http://localhost:3001/auth/register", data)
+    // Trim whitespace from inputs
+    const registerData = {
+      username: data.username.trim(),
+      password: data.password.trim(),
+      name: data.name.trim()
+    };
+    axios.post("http://localhost:3001/auth/register", registerData)
       .then(res => {
         setLoading(false);
         if (res.data.success) {

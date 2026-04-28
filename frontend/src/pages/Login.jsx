@@ -11,7 +11,12 @@ function Login() {
       alert("Please enter both username and password.");
       return;
     }
-    axios.post("http://localhost:3001/auth/login", data)
+    // Trim whitespace from inputs
+    const loginData = {
+      username: data.username.trim(),
+      password: data.password.trim()
+    };
+    axios.post("http://localhost:3001/auth/login", loginData)
       .then(res => {
         if (res.data.success) {
           const user = res.data.user;
