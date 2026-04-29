@@ -75,12 +75,16 @@ function AnimalDetails() {
           background: "white",
           borderRadius: "24px",
           overflow: "hidden",
-          boxShadow: "0 22px 60px rgba(0,0,0,0.15)"
+          boxShadow: "0 22px 60px rgba(0,0,0,0.15)",
+          aspectRatio: "1/1",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center"
         }}>
           <img
-            src={animal.image ? `http://localhost:3001/uploads/${animal.image}` : "https://via.placeholder.com/800x500?text=Animal+Image"}
+            src={animal.image ? `http://localhost:3001/uploads/${animal.image}` : "https://via.placeholder.com/600x600?text=Animal+Image"}
             alt={animal.name}
-            style={{ width: "100%", height: "100%", objectFit: "cover", minHeight: "460px" }}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
           />
         </div>
 

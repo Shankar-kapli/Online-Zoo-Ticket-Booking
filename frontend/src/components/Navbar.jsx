@@ -11,42 +11,39 @@ function Navbar() {
 
   return (
     <nav style={{
-      background: "linear-gradient(135deg, #1e90ff 0%, #00d4ff 50%, #87ceeb 100%)",
-      padding: "18px 40px",
+      background: "rgba(30, 144, 255, 0.95)",
+      backdropFilter: "blur(10px)",
+      WebkitBackdropFilter: "blur(10px)",
+      padding: "12px 32px",
       display: "flex",
       justifyContent: "space-between",
       alignItems: "center",
-      boxShadow: "0 8px 20px rgba(30, 144, 255, 0.3)",
+      boxShadow: "0 4px 30px rgba(30, 144, 255, 0.4), 0 2px 10px rgba(0,0,0,0.2)",
       fontFamily: "'Poppins', sans-serif",
       position: "sticky",
       top: "0",
-      zIndex: "1000"
+      zIndex: "1000",
+      borderBottom: "2px solid rgba(255, 255, 255, 0.2)"
     }}>
       <Link 
         to="/home" 
         style={{
           display: "flex",
           alignItems: "center",
-          gap: "10px",
+          gap: "12px",
           color: "white",
           textDecoration: "none",
-          fontSize: "28px",
-          fontWeight: "800",
-          letterSpacing: "2px",
-          transition: "all 0.3s ease",
-          textShadow: "0 2px 4px rgba(0,0,0,0.2)"
+          transition: "all 0.3s ease"
         }}
         onMouseOver={(e) => {
-          e.target.style.transform = "scale(1.05)";
-          e.target.style.textShadow = "0 4px 15px rgba(0,0,0,0.3)";
+          e.currentTarget.style.transform = "scale(1.03)";
         }}
         onMouseOut={(e) => {
-          e.target.style.transform = "scale(1)";
-          e.target.style.textShadow = "0 2px 4px rgba(0,0,0,0.2)";
+          e.currentTarget.style.transform = "scale(1)";
         }}
       >
         {/* Professional Lion SVG Logo */}
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="lionMane" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#f59e0b"/>
@@ -84,12 +81,19 @@ function Navbar() {
           {/* Whisker dots */}
           <circle cx="13" cy="23" r="0.6" fill="#92400e" opacity="0.6"/>
           <circle cx="27" cy="23" r="0.6" fill="#92400e" opacity="0.6"/>
+          {/* Glow effect */}
+          <circle cx="20" cy="20" r="19" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="0.5"/>
         </svg>
         <span style={{
-          background: "linear-gradient(90deg, #ffffff 0%, #f0f0f0 100%)",
+          fontSize: "24px",
+          fontWeight: "900",
+          letterSpacing: "1.5px",
+          background: "linear-gradient(135deg, #ffffff 0%, #ffd700 50%, #ffffff 100%)",
           WebkitBackgroundClip: "text",
           WebkitTextFillColor: "transparent",
-          backgroundClip: "text"
+          backgroundClip: "text",
+          textShadow: "none",
+          filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.3))"
         }}>
           ZOO EXPLORER
         </span>
@@ -97,7 +101,7 @@ function Navbar() {
 
       <div style={{
         display: "flex",
-        gap: "30px",
+        gap: "8px",
         alignItems: "center"
       }}>
         <Link 
@@ -105,20 +109,24 @@ function Navbar() {
           style={{
             color: "white",
             textDecoration: "none",
-            fontSize: "16px",
-            fontWeight: "600",
-            padding: "10px 20px",
-            borderRadius: "8px",
+            fontSize: "14px",
+            fontWeight: "700",
+            padding: "8px 16px",
+            borderRadius: "20px",
             transition: "all 0.3s ease",
-            letterSpacing: "0.5px"
+            letterSpacing: "0.3px",
+            background: "rgba(255,255,255,0.1)",
+            border: "1px solid rgba(255,255,255,0.15)"
           }}
           onMouseOver={(e) => {
-            e.target.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
+            e.target.style.backgroundColor = "rgba(255, 255, 255, 0.25)";
             e.target.style.transform = "translateY(-2px)";
+            e.target.style.boxShadow = "0 4px 12px rgba(255,255,255,0.2)";
           }}
           onMouseOut={(e) => {
-            e.target.style.backgroundColor = "transparent";
+            e.target.style.backgroundColor = "rgba(255,255,255,0.1)";
             e.target.style.transform = "translateY(0)";
+            e.target.style.boxShadow = "none";
           }}
         >
           🏠 Home
@@ -129,20 +137,24 @@ function Navbar() {
           style={{
             color: "white",
             textDecoration: "none",
-            fontSize: "16px",
-            fontWeight: "600",
-            padding: "10px 20px",
-            borderRadius: "8px",
+            fontSize: "14px",
+            fontWeight: "700",
+            padding: "8px 16px",
+            borderRadius: "20px",
             transition: "all 0.3s ease",
-            letterSpacing: "0.5px"
+            letterSpacing: "0.3px",
+            background: "rgba(255,255,255,0.1)",
+            border: "1px solid rgba(255,255,255,0.15)"
           }}
           onMouseOver={(e) => {
-            e.target.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
+            e.target.style.backgroundColor = "rgba(255, 255, 255, 0.25)";
             e.target.style.transform = "translateY(-2px)";
+            e.target.style.boxShadow = "0 4px 12px rgba(255,255,255,0.2)";
           }}
           onMouseOut={(e) => {
-            e.target.style.backgroundColor = "transparent";
+            e.target.style.backgroundColor = "rgba(255,255,255,0.1)";
             e.target.style.transform = "translateY(0)";
+            e.target.style.boxShadow = "none";
           }}
         >
           ⚙️ Admin
@@ -155,20 +167,24 @@ function Navbar() {
               style={{
                 color: "white",
                 textDecoration: "none",
-                fontSize: "16px",
-                fontWeight: "600",
-                padding: "10px 20px",
-                borderRadius: "8px",
+                fontSize: "14px",
+                fontWeight: "700",
+                padding: "8px 16px",
+                borderRadius: "20px",
                 transition: "all 0.3s ease",
-                letterSpacing: "0.5px"
+                letterSpacing: "0.3px",
+                background: "rgba(255,255,255,0.1)",
+                border: "1px solid rgba(255,255,255,0.15)"
               }}
               onMouseOver={(e) => {
-                e.target.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
+                e.target.style.backgroundColor = "rgba(255, 255, 255, 0.25)";
                 e.target.style.transform = "translateY(-2px)";
+                e.target.style.boxShadow = "0 4px 12px rgba(255,255,255,0.2)";
               }}
               onMouseOut={(e) => {
-                e.target.style.backgroundColor = "transparent";
+                e.target.style.backgroundColor = "rgba(255,255,255,0.1)";
                 e.target.style.transform = "translateY(0)";
+                e.target.style.boxShadow = "none";
               }}
             >
               📊 Dashboard
@@ -179,20 +195,24 @@ function Navbar() {
               style={{
                 color: "white",
                 textDecoration: "none",
-                fontSize: "16px",
-                fontWeight: "600",
-                padding: "10px 20px",
-                borderRadius: "8px",
+                fontSize: "14px",
+                fontWeight: "700",
+                padding: "8px 16px",
+                borderRadius: "20px",
                 transition: "all 0.3s ease",
-                letterSpacing: "0.5px"
+                letterSpacing: "0.3px",
+                background: "rgba(255,255,255,0.1)",
+                border: "1px solid rgba(255,255,255,0.15)"
               }}
               onMouseOver={(e) => {
-                e.target.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
+                e.target.style.backgroundColor = "rgba(255, 255, 255, 0.25)";
                 e.target.style.transform = "translateY(-2px)";
+                e.target.style.boxShadow = "0 4px 12px rgba(255,255,255,0.2)";
               }}
               onMouseOut={(e) => {
-                e.target.style.backgroundColor = "transparent";
+                e.target.style.backgroundColor = "rgba(255,255,255,0.1)";
                 e.target.style.transform = "translateY(0)";
+                e.target.style.boxShadow = "none";
               }}
             >
               📌 My Bookings
@@ -202,22 +222,22 @@ function Navbar() {
               onClick={logout}
               style={{
                 color: "white",
-                background: "rgba(255, 255, 255, 0.15)",
-                border: "2px solid rgba(255, 255, 255, 0.3)",
-                fontSize: "16px",
-                fontWeight: "600",
-                padding: "10px 20px",
-                borderRadius: "8px",
+                background: "rgba(255, 100, 100, 0.3)",
+                border: "1px solid rgba(255, 150, 150, 0.4)",
+                fontSize: "14px",
+                fontWeight: "700",
+                padding: "8px 16px",
+                borderRadius: "20px",
                 cursor: "pointer",
                 transition: "all 0.3s ease",
-                letterSpacing: "0.5px"
+                letterSpacing: "0.3px"
               }}
               onMouseOver={(e) => {
-                e.target.style.backgroundColor = "rgba(255, 255, 255, 0.25)";
+                e.target.style.backgroundColor = "rgba(255, 100, 100, 0.5)";
                 e.target.style.transform = "translateY(-2px)";
               }}
               onMouseOut={(e) => {
-                e.target.style.backgroundColor = "rgba(255, 255, 255, 0.15)";
+                e.target.style.backgroundColor = "rgba(255, 100, 100, 0.3)";
                 e.target.style.transform = "translateY(0)";
               }}
             >
@@ -231,20 +251,24 @@ function Navbar() {
               style={{
                 color: "white",
                 textDecoration: "none",
-                fontSize: "16px",
-                fontWeight: "600",
-                padding: "10px 20px",
-                borderRadius: "8px",
+                fontSize: "14px",
+                fontWeight: "700",
+                padding: "8px 16px",
+                borderRadius: "20px",
                 transition: "all 0.3s ease",
-                letterSpacing: "0.5px"
+                letterSpacing: "0.3px",
+                background: "rgba(255,255,255,0.1)",
+                border: "1px solid rgba(255,255,255,0.15)"
               }}
               onMouseOver={(e) => {
-                e.target.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
+                e.target.style.backgroundColor = "rgba(255, 255, 255, 0.25)";
                 e.target.style.transform = "translateY(-2px)";
+                e.target.style.boxShadow = "0 4px 12px rgba(255,255,255,0.2)";
               }}
               onMouseOut={(e) => {
-                e.target.style.backgroundColor = "transparent";
+                e.target.style.backgroundColor = "rgba(255,255,255,0.1)";
                 e.target.style.transform = "translateY(0)";
+                e.target.style.boxShadow = "none";
               }}
             >
               🆕 Register
@@ -255,22 +279,22 @@ function Navbar() {
               style={{
                 color: "white",
                 textDecoration: "none",
-                fontSize: "16px",
-                fontWeight: "600",
-                padding: "10px 20px",
-                borderRadius: "8px",
+                fontSize: "14px",
+                fontWeight: "700",
+                padding: "8px 16px",
+                borderRadius: "20px",
                 transition: "all 0.3s ease",
-                background: "rgba(255, 255, 255, 0.15)",
-                border: "2px solid rgba(255, 255, 255, 0.3)",
-                letterSpacing: "0.5px"
+                background: "rgba(255, 215, 0, 0.25)",
+                border: "1px solid rgba(255, 215, 0, 0.4)",
+                letterSpacing: "0.3px"
               }}
               onMouseOver={(e) => {
-                e.target.style.backgroundColor = "rgba(255, 255, 255, 0.25)";
+                e.target.style.backgroundColor = "rgba(255, 215, 0, 0.4)";
                 e.target.style.transform = "translateY(-2px)";
-                e.target.style.boxShadow = "0 6px 15px rgba(0,0,0,0.2)";
+                e.target.style.boxShadow = "0 4px 15px rgba(255, 215, 0, 0.3)";
               }}
               onMouseOut={(e) => {
-                e.target.style.backgroundColor = "rgba(255, 255, 255, 0.15)";
+                e.target.style.backgroundColor = "rgba(255, 215, 0, 0.25)";
                 e.target.style.transform = "translateY(0)";
                 e.target.style.boxShadow = "none";
               }}

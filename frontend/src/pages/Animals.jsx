@@ -83,8 +83,8 @@ function Animals() {
       {/* CARDS */}
       <div style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-        gap: "16px",
+        gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+        gap: "24px",
         maxWidth: "1800px",
         margin: "0 auto"
       }}>
@@ -95,7 +95,7 @@ function Animals() {
             <div key={a.id} style={{
               background: "white",
               borderRadius: "16px",
-              padding: "18px",
+              padding: "20px",
               textAlign: "center",
               boxShadow: "0 8px 20px rgba(0,0,0,0.12)",
               transition: "all 0.3s ease",
@@ -114,24 +114,32 @@ function Animals() {
             }}>
 
               {/* ✅ IMAGE LOGIC */}
-              <img
-                src={
-                  a.image
-                    ? `http://localhost:3001/uploads/${a.image}`
-                    : "https://via.placeholder.com/300x200?text=No+Image"
-                }
-                alt="animal"
-                style={{
-                  width: "100%",
-                  height: "170px",
-                  objectFit: "cover",
-                  borderRadius: "14px",
-                  marginBottom: "16px",
-                  transition: "all 0.3s ease",
-                  opacity: "0.92",
-                  filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.12))"
-                }}
-              />
+              <div style={{
+                width: "100%",
+                aspectRatio: "1/1",
+                overflow: "hidden",
+                borderRadius: "14px",
+                marginBottom: "16px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center"
+              }}>
+                <img
+                  src={
+                    a.image
+                      ? `http://localhost:3001/uploads/${a.image}`
+                      : "https://via.placeholder.com/400x400?text=No+Image"
+                  }
+                  alt={a.name}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    transition: "all 0.3s ease",
+                    opacity: "0.95"
+                  }}
+                />
+              </div>
 
               <h2 style={{
                 fontSize: "24px",

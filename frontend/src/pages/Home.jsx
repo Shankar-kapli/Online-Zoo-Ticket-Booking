@@ -149,21 +149,22 @@ function Home() {
                   <div style={{
                     display: "flex",
                     justifyContent: "center",
-                    gap: "8px",
+                    gap: "12px",
                     flexWrap: "wrap",
-                    marginBottom: "14px"
+                    marginBottom: "16px"
                   }}>
                     {catAnimals.map(animal => (
                       <img
                         key={animal.id}
-                        src={animal.image ? `http://localhost:3001/uploads/${animal.image}` : "https://via.placeholder.com/50x50?text=?"}
+                        src={animal.image ? `http://localhost:3001/uploads/${animal.image}` : "https://via.placeholder.com/80x80?text=?"}
                         alt={animal.name}
                         style={{
-                          width: "54px",
-                          height: "54px",
-                          borderRadius: "10px",
+                          width: "80px",
+                          height: "80px",
+                          borderRadius: "12px",
                           objectFit: "cover",
-                          border: "2px solid rgba(255,255,255,0.5)"
+                          border: "2px solid rgba(255,255,255,0.6)",
+                          boxShadow: "0 4px 12px rgba(0,0,0,0.3)"
                         }}
                       />
                     ))}
